@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Outfit al azar</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <main class="page">
+    <header class="header">
+      <h1>Tu outfit al azar</h1>
+      <p class="lede">Incluye prendas de ejemplo; añade tus fotos. Pasa el cursor sobre cada prenda en el muñeco para cambiarla al instante, o usa el botón para todo el outfit.</p>
+    </header>
+
+    <div class="scene">
+      <span class="decor decor--1" aria-hidden="true"></span>
+      <span class="decor decor--2" aria-hidden="true"></span>
+      <span class="decor decor--3" aria-hidden="true"></span>
+      <span class="decor decor--4" aria-hidden="true"></span>
+      <span class="decor decor--5" aria-hidden="true"></span>
+
+      <div class="doll-stage">
+        <figure class="doll" aria-live="polite">
+          <div class="doll-head" aria-hidden="true">
+            <svg viewBox="0 0 120 140" class="doll-head-svg" role="img" aria-label="Cabeza dibujada">
+              <ellipse cx="60" cy="72" rx="48" ry="58" fill="#f5e6d3" stroke="#2a2419" stroke-width="2.5" />
+              <ellipse cx="44" cy="62" rx="6" ry="8" fill="#2a2419" />
+              <ellipse cx="76" cy="62" rx="6" ry="8" fill="#2a2419" />
+              <path d="M 42 88 Q 60 102 78 88" fill="none" stroke="#2a2419" stroke-width="2.5" stroke-linecap="round" />
+              <path d="M 60 28 Q 72 8 88 20" fill="none" stroke="#2a2419" stroke-width="2" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div class="doll-slot doll-slot--top doll-slot--swap" data-swap="tops" title="Pasa el cursor aquí para cambiar la parte superior">
+            <img id="img-top" class="doll-img" alt="Parte superior elegida" hidden />
+            <div id="ph-top" class="doll-placeholder">Parte superior</div>
+          </div>
+          <div class="doll-slot doll-slot--pants doll-slot--swap" data-swap="pants" title="Pasa el cursor aquí para cambiar el pantalón">
+            <img id="img-pants" class="doll-img" alt="Pantalón elegido" hidden />
+            <div id="ph-pants" class="doll-placeholder">Pantalón</div>
+          </div>
+          <div class="doll-slot doll-slot--shoes doll-slot--swap" data-swap="shoes" title="Pasa el cursor aquí para cambiar los tenis">
+            <img id="img-shoes" class="doll-img" alt="Tenis elegidos" hidden />
+            <div id="ph-shoes" class="doll-placeholder">Tenis</div>
+          </div>
+        </figure>
+      </div>
+    </div>
+
+    <section class="wardrobe" aria-labelledby="wardrobe-title">
+      <h2 id="wardrobe-title" class="wardrobe-title">Mis prendas</h2>
+      <p class="wardrobe-hint">Agrega tus prendas</p>
+      <div class="wardrobe-grid">
+        <div class="wardrobe-col">
+          <h3 class="wardrobe-label">Parte superior</h3>
+          <label class="file-label">
+            <input type="file" id="file-tops" class="file-input" accept="image/*" multiple />
+            <span class="file-btn">Añadir fotos</span>
+          </label>
+          <ul class="thumb-list" id="list-tops"></ul>
+        </div>
+        <div class="wardrobe-col">
+          <h3 class="wardrobe-label">Pantalón</h3>
+          <label class="file-label">
+            <input type="file" id="file-pants" class="file-input" accept="image/*" multiple />
+            <span class="file-btn">Añadir fotos</span>
+          </label>
+          <ul class="thumb-list" id="list-pants"></ul>
+        </div>
+        <div class="wardrobe-col">
+          <h3 class="wardrobe-label">Tenis</h3>
+          <label class="file-label">
+            <input type="file" id="file-shoes" class="file-input" accept="image/*" multiple />
+            <span class="file-btn">Añadir fotos</span>
+          </label>
+          <ul class="thumb-list" id="list-shoes"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button type="button" id="btn-generate" class="btn-primary">Generar outfit</button>
+    </div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
